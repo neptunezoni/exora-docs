@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exora.vip Docs</title>
+<meta name="claude:search" content="Setup and troubleshooting documentation for the exora.vip store, GitBook-style: floating sidebar, pill search, steps, hint callouts, collapsible troubleshooting and game tabs. Dark charcoal fading to hot pink (#FF00ED), Inter font, exora star logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1d1d;--tint:#4a1a48;--text:#fffcf9;--mute:#c9b7c8;--pink:#FF00ED;--soft:#ff8cf6;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--info:#58b6ff;--warn:#ffb020;--danger:#ff5a6a;--ok:#3ddc97}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,arial,sans-serif;font-size:16px;line-height:1.7;color:var(--text);min-height:100vh;background:linear-gradient(to left bottom,var(--tint) 0,var(--bg) 60%) fixed,var(--bg)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:30;height:64px;display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;align-items:center;gap:16px;padding:0 24px;background:rgba(29,29,29,.55);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.2px;justify-self:start}
+.brand img{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(255,0,237,.5))}
+.brand em{color:var(--pink);font-style:normal}
+.search{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--mute);cursor:text}
+.search:focus-within{border-color:rgba(255,0,237,.55)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:14.5px}
+.search kbd{font:500 11px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute)}
+.hr{justify-self:end;display:flex;align-items:center;gap:12px}
+.hbtn{height:40px;padding:0 22px;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.7px;text-transform:uppercase;background:linear-gradient(135deg,#ff35ef,#c400b4);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 20px -6px rgba(255,0,237,.75);transition:transform .15s,filter .15s}
+.hbtn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px}
+@media(max-width:860px){header{grid-template-columns:auto 1fr auto}.menu{display:block}.hbtn{display:none}.search kbd{display:none}.brand span{display:none}}
+</style>
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu" id="menu" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="#welcome">
+      <img src="logo.png" alt="exora" width="28" height="28">
+      <span>exora<em>.vip</em></span>
+    </a>
+  </div>
+  <label class="search"><span aria-hidden="true">&#9906;</span><input id="q" type="search" placeholder="Search..." aria-label="Search pages"><kbd>Ctrl</kbd><kbd>K</kbd></label>
+  <div class="hr"><a class="hbtn" href="https://discord.gg/exoravip">Discord</a></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:288px minmax(0,1fr) 230px;max-width:1400px;margin:0 auto;gap:8px}
+nav{position:sticky;top:76px;align-self:start;height:calc(100vh - 92px);margin:0 0 0 16px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);backdrop-filter:blur(6px)}
+.navin{flex:1;overflow:auto;padding:14px 12px}
+nav h6{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:600;color:var(--text);margin:20px 12px 8px}
+nav h6:first-child{margin-top:6px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:var(--soft);font-size:14.5px;font-weight:500;transition:background .15s,color .15s}
+nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+nav a.on{background:rgba(255,0,237,.16);color:var(--pink)}
+nav a[hidden]{display:none}
+nav a .ic{width:20px;text-align:center;font-size:15px}
+.pw{margin:10px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;background:rgba(0,0,0,.2)}
+.pw img{width:20px;height:20px}
+.toc{position:sticky;top:76px;align-self:start;padding:30px 20px;font-size:13.5px;color:var(--mute)}
+.toc b{display:block;color:var(--text);font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
+.toc a{display:block;padding:4px 0 4px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--pink);border-color:var(--pink)}
+main{padding:34px 40px 100px;min-width:0}
+@media(max-width:1180px){.wrap{grid-template-columns:272px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:fixed;inset:64px 12px 12px 12px;z-index:25;height:auto;margin:0;background:#1d1d1d;transform:translateX(-120%);transition:transform .2s}nav.open{transform:none}main{padding:20px 20px 70px}}
+</style>
+<div class="wrap">
+<nav id="nav" aria-label="Documentation">
+  <div class="navin">
+    <a href="#welcome" data-p="welcome"><span class="ic">&#9733;</span>Welcome</a>
+    <h6>Setup</h6>
+    <a href="#preparing" data-p="preparing"><span class="ic">&#9881;</span>Preparing Your PC</a>
+    <a href="#launching" data-p="launching"><span class="ic">&#128640;</span>Launching the Loader</a>
+    <h6>Help</h6>
+    <a href="#troubleshooting" data-p="troubleshooting"><span class="ic">&#128295;</span>Troubleshooting</a>
+    <a href="#games" data-p="games"><span class="ic">&#127918;</span>Game-Specific Fixes</a>
+    <a href="#help" data-p="help"><span class="ic">&#128172;</span>Need Help?</a>
+  </div>
+  <div class="pw"><img src="logo.png" alt="">Powered by exora.vip</div>
+</nav>
+
+<main id="main">
+
+<style>
+.page{display:none}.page.show{display:block}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.top .ico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,0,237,.14)}
+.top .ico img{width:28px;height:28px}
+h1{font-size:36px;line-height:1.15;letter-spacing:-.9px;font-weight:700}
+.copy{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 13.5px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:rgba(255,0,237,.5)}
+.lead{margin:8px 0 12px;max-width:68ch;color:var(--mute);font-size:17px}
+h2{font-size:22px;line-height:1.3;margin:40px 0 14px;font-weight:600;scroll-margin-top:84px;padding-top:14px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-size:16.5px;margin:0 0 8px;font-weight:600}
+p{margin:12px 0;max-width:70ch}
+a.ln{color:var(--soft);border-bottom:1px solid rgba(255,140,246,.4)}
+a.ln:hover{color:#fff}
+/* hint callouts */
+.hint{display:flex;gap:12px;border-radius:12px;padding:14px 16px;margin:18px 0;max-width:74ch;border:1px solid;font-size:14.5px}
+.hint .i{flex:none;font-size:17px;line-height:1.5}
+.hint p{margin:0;max-width:none}
+.hint.info{background:rgba(88,182,255,.08);border-color:rgba(88,182,255,.3)}
+.hint.warn{background:rgba(255,176,32,.08);border-color:rgba(255,176,32,.32)}
+.hint.danger{background:rgba(255,90,106,.09);border-color:rgba(255,90,106,.35)}
+.hint.success{background:rgba(61,220,151,.08);border-color:rgba(61,220,151,.3)}
+.hint.info b{color:var(--info)}.hint.warn b{color:var(--warn)}.hint.danger b{color:var(--danger)}.hint.success b{color:var(--ok)}
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0;max-width:76ch;display:flex;flex-direction:column;gap:12px}
+.steps>li{counter-increment:s;position:relative;padding:16px 18px 16px 60px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps ol,.steps ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.steps li li{margin:3px 0}
+/* table */
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:380px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase}
+td a{color:var(--soft);border-bottom:1px solid rgba(255,140,246,.4)}
+/* details */
+details{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:10px 0;overflow:hidden}
+details[open]{border-color:rgba(255,0,237,.3)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--pink);font-size:18px;font-weight:700}
+details[open] summary::after{content:"\2212"}
+.db{padding:4px 16px 16px;border-top:1px solid var(--line);color:var(--mute)}
+.db p{color:var(--mute)}
+.db ol,.db ul{padding-left:20px}
+.db li{margin:5px 0}
+/* kbd + code */
+kbd{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:rgba(0,0,0,.4);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#fff}
+code{font-family:'IBM Plex Mono',monospace;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:.88em;color:var(--soft)}
+pre{position:relative;background:#120c17;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+pre .t{display:block;color:var(--mute);font:600 11px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+pre code{background:none;border:0;padding:0;color:#e9e1ee;font-size:13px;line-height:1.75;white-space:pre}
+/* buttons + tabs */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;margin:8px 10px 8px 0;padding:12px 24px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;background:linear-gradient(135deg,#ff35ef,#c400b4);clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 7px 22px -7px rgba(255,0,237,.75);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.ghost{background:#17101c;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,0,237,.5)}
+.subn{color:var(--mute);font-size:13px;display:block;margin:4px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;color:var(--mute);font:600 14.5px Inter,sans-serif;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--pink);border-color:var(--pink)}
+.tabp{display:none;padding-top:8px}.tabp.on{display:block}
+.pager{display:flex;gap:12px;margin-top:56px}
+.pager a{flex:1;max-width:50%;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card);font-weight:600;transition:border-color .15s}
+.pager a:hover{border-color:rgba(255,0,237,.5)}
+.pager small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.pager a:last-child{text-align:right;margin-left:auto}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:22px 0}
+.ovc{position:relative;display:block;padding:20px;background:linear-gradient(135deg,rgba(255,0,237,.07),rgba(255,255,255,.02));clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:inset 0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
+.ovc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,0,237,.55),0 10px 30px -12px rgba(255,0,237,.5)}
+.ovc .e{display:inline-grid;place-items:center;width:42px;height:42px;font-size:20px;background:rgba(255,0,237,.14);border-radius:10px;margin-bottom:12px}
+.ovc h3{margin:0 0 3px;font-size:16.5px}
+.ovc p{margin:0;color:var(--mute);font-size:14px;max-width:none}
+.ovc::after{content:"\2197";position:absolute;top:18px;right:18px;color:var(--pink);font-size:16px;opacity:.45;transition:transform .15s,opacity .15s}
+.ovc:hover::after{opacity:1;transform:translate(2px,-2px)}
+@media(max-width:600px){h1{font-size:28px}}
+</style>
+
+<!-- WELCOME -->
+<section class="page" id="p-welcome">
+  <div class="top"><div class="ico"><img src="logo.png" alt=""></div><h1>Guide</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <p class="lead">Everything you need to set up and run your exora.vip product. Follow the sections in order.</p>
+  <div class="ov">
+    <a class="ovc" href="#preparing"><div class="e">&#9881;</div><h3>Preparing Your PC</h3><p>One-time system setup. Required before any loader.</p></a>
+    <a class="ovc" href="#launching"><div class="e">&#128640;</div><h3>Launching the Loader</h3><p>Step-by-step launch for each game.</p></a>
+    <a class="ovc" href="#troubleshooting"><div class="e">&#128295;</div><h3>Troubleshooting</h3><p>Fixes for crashes, driver errors and BSODs.</p></a>
+    <a class="ovc" href="#games"><div class="e">&#127918;</div><h3>Game-Specific Fixes</h3><p>Extra settings required for certain games.</p></a>
+  </div>
+  <div class="hint info"><span class="i">&#9432;</span><div><b>Follow the guide in order.</b><p>Over 90% of support tickets are caused by a skipped step in Preparing Your PC.</p></div></div>
+  <div class="pager"><span></span><a href="#preparing"><small>Next</small>Preparing Your PC</a></div>
+</section>
+
+<!-- PREPARING -->
+<section class="page" id="p-preparing">
+  <div class="top"><h1>Preparing Your PC</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <p class="lead">Complete every step below before launching any loader.</p>
+  <ol class="steps">
+    <li>
+      <h3>Disable Windows Defender</h3>
+      <ol>
+        <li>Download <b>DControl</b></li>
+        <li>Extract the archive — WinRAR password: <code>sordum</code></li>
+        <li>Run <code>DControl.exe</code></li>
+        <li>Disable <b>Real-Time Protection</b></li>
+      </ol>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1jxmKjN820qP_cLZLgbeBi-aP5DUbROle&amp;export=download&amp;authuser=0">&#11015; Download DControl</a>
+      <div class="hint warn" style="margin-top:12px"><span class="i">&#9888;</span><div><p>Windows Defender <b>re-enables itself after every reboot</b>. Disable it each time before launching the loader.</p></div></div>
+    </li>
+    <li>
+      <h3>Install Required Components</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">Make sure the following runtimes are installed:</p>
+      <div class="tw"><table>
+        <thead><tr><th>Component</th><th>Download</th></tr></thead>
+        <tbody>
+          <tr><td>Visual C++ Redistributable 2015–2022 (x64)</td><td><a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Download x64</a></td></tr>
+          <tr><td>Visual C++ Redistributable 2015–2022 (x86)</td><td><a href="https://aka.ms/vs/17/release/vc_redist.x86.exe">Download x86</a></td></tr>
+          <tr><td>DirectX End-User Runtime</td><td><a href="https://www.microsoft.com/en-us/download/details.aspx?id=35">Download DirectX</a></td></tr>
+          <tr><td>Windows Driver Kit (WDK)</td><td><a href="https://go.microsoft.com/fwlink/?LinkId=2371554">Download WDK</a></td></tr>
+        </tbody>
+      </table></div>
+    </li>
+    <li>
+      <h3>Remove Conflicting Software</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">The following must be <b>fully uninstalled</b> — closing them is not enough:</p>
+      <ul>
+        <li>FACEIT Anti-Cheat</li>
+        <li>Riot Vanguard</li>
+        <li>Any third-party antivirus — Avast, Kaspersky, McAfee, ESET, Bitdefender, etc.</li>
+      </ul>
+      <div class="hint danger" style="margin-top:12px"><span class="i">&#9940;</span><div><p>If any of these are installed, the loader <b>will not work</b>, regardless of other settings.</p></div></div>
+    </li>
+    <li>
+      <h3>Set Game Graphics to Low</h3>
+      <ol>
+        <li>Launch the game once <b>without</b> the loader</li>
+        <li>Open <b>Graphics Settings</b></li>
+        <li>Set everything to <b>Low</b></li>
+        <li>Close the game completely</li>
+      </ol>
+      <div class="hint info" style="margin-top:12px"><span class="i">&#9432;</span><div><p>Low settings improve stability and reduce crashes or freezes during injection. You can raise them later once everything works.</p></div></div>
+    </li>
+  </ol>
+  <div class="hint success"><span class="i">&#10003;</span><div><b>Your PC is ready.</b><p>Continue to the launch guide for your game.</p></div></div>
+  <div class="pager"><a href="#welcome"><small>Previous</small>Guide</a><a href="#launching"><small>Next</small>Launching the Loader</a></div>
+</section>
+
+<!-- LAUNCHING -->
+<section class="page" id="p-launching">
+  <div class="top"><h1>Launching the Loader</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <div class="hint warn"><span class="i">&#9888;</span><div><p>Before starting, make sure the <b>game and its launcher are fully closed</b> (check the system tray).</p></div></div>
+  <p>The launch process is the same for every internal product.</p>
+  <ol class="steps">
+    <li>
+      <h3>Run the loader</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">Download the loader for your product and run it <b>as Administrator</b>.</p>
+      <a class="btn" href="http://api.battleye.dev/bootstrapper">&#11015; Download Loader</a>
+    </li>
+    <li>
+      <h3>Enter your license key</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">Paste your key and wait until the loader asks you to launch the game and press <kbd>F2</kbd> in the main menu.</p>
+    </li>
+    <li>
+      <h3>Launch the game</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">Start your game and wait until you reach the <b>main menu / lobby</b>.</p>
+    </li>
+    <li>
+      <h3>Inject</h3>
+      <p style="margin:4px 0 0;color:var(--mute)">Press <kbd>F2</kbd> and wait <b>10–20 seconds</b>.</p>
+      <div class="hint success" style="margin-top:12px"><span class="i">&#10003;</span><div><p>When the loader shows <code>Initialize Complete</code>, the menu is ready. Enjoy your game.</p></div></div>
+    </li>
+  </ol>
+  <h2 id="controls">Controls</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>F2</kbd></td><td>Inject</td></tr>
+      <tr><td><kbd>Insert</kbd></td><td>Open / close menu</td></tr>
+    </tbody>
+  </table></div>
+  <div class="pager"><a href="#preparing"><small>Previous</small>Preparing Your PC</a><a href="#troubleshooting"><small>Next</small>Troubleshooting</a></div>
+</section>
+
+<!-- TROUBLESHOOTING -->
+<section class="page" id="p-troubleshooting">
+  <div class="top"><h1>Troubleshooting</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <p class="lead">Find your issue below and follow the steps in order. Restart your PC after applying system changes.</p>
+
+  <h2 id="connection">Connection Errors</h2>
+  <div class="hint info"><span class="i">&#9432;</span><div><b>About VPN:</b><p>You only need it while the loader connects and injects. Once the menu appears in-game, you can turn the VPN off and keep playing.</p></div></div>
+  <details><summary>&#127760; Failed to initialize API (on loader start)</summary><div class="db">
+    <p>First, try reinstalling the loader from this link: <a class="ln" href="http://api.battleye.dev/bootstrapper">api.battleye.dev/bootstrapper</a></p>
+    <p>The loader can't reach our servers — usually blocked by your ISP or region.</p>
+    <ol>
+      <li>Close the loader</li>
+      <li>Connect to a <b>VPN</b> (any country)</li>
+      <li>Run the loader again <b>as Administrator</b></li>
+      <li>After a successful injection you can <b>turn the VPN off</b></li>
+    </ol>
+  </div></details>
+  <details><summary>&#127760; Failed to initialize 1 / Failed to initialize 2 (after F2)</summary><div class="db">
+    <p>The connection was interrupted during injection.</p>
+    <ol>
+      <li>Close the game and the loader</li>
+      <li>Connect to a <b>VPN</b> (any country)</li>
+      <li>Run the loader again, launch the game and press <kbd>F2</kbd></li>
+      <li>Once the menu appears you can <b>turn the VPN off</b></li>
+    </ol>
+  </div></details>
+  <details><summary>&#128225; Receive Error</summary><div class="db">
+    <ol>
+      <li>Run <b>CMD as Administrator</b> and execute these commands one by one:</li>
+    </ol>
+    <pre><code>netsh interface ipv6 set teredo disabled
+bcdedit /set {current} nx AlwaysOff
+netsh interface ipv4 show subinterfaces
+netsh interface ipv4 set subinterface "Ethernet" mtu=1500 store=persistent</code></pre>
+    <ol start="2">
+      <li>In the last command, replace <code>Ethernet</code> with your adapter name from the <code>show subinterfaces</code> output (for example <code>Wi-Fi</code>)</li>
+      <li>Open <b>Settings → Network &amp; Internet → VPN / Proxy</b> and disable everything</li>
+      <li>Fully uninstall any VPN, proxy, traffic-routing or network-filtering software</li>
+      <li>Temporarily disable <b>Windows Defender</b>, <b>Firewall</b> and <b>SmartScreen</b></li>
+      <li>Open <b>Settings → Time &amp; Language → Date &amp; Time</b>: set time zone automatically ON, set time automatically ON, turn off all other options, then click <b>Sync now</b></li>
+      <li>Open <b>Settings → Network &amp; Internet → Advanced network settings → Network reset</b> and reset</li>
+      <li>Restart your PC</li>
+    </ol>
+  </div></details>
+
+  <h2 id="injection">Injection &amp; Startup</h2>
+  <details><summary>&#128165; Game crashes after pressing F2</summary><div class="db">
+    <ol>
+      <li>Update GPU drivers to the latest version: <a class="ln" href="https://www.nvidia.com/Download/index.aspx">NVIDIA</a> · <a class="ln" href="https://www.amd.com/en/support">AMD</a></li>
+      <li>Open <b>Settings → System → Display → Graphics</b> and turn off: Hardware-accelerated GPU scheduling, Variable refresh rate, Optimizations for windowed games</li>
+      <li>Run <b>CMD as Administrator</b> and execute:</li>
+    </ol>
+    <pre><span class="t">Disable DWM overlay</span><code>reg add "HKLM\SOFTWARE\Microsoft\Windows\Dwm" /v OverlayTestMode /t REG_DWORD /d 5 /f</code></pre>
+    <ol start="4">
+      <li>Disable <b>Frame Generation</b> in the game's graphics settings (DLSS / FSR / XeSS Frame Generation)</li>
+      <li>Disable <b>Virtualization</b> (Intel VT-x / AMD SVM) in BIOS</li>
+      <li>Restart your PC and inject again</li>
+    </ol>
+  </div></details>
+  <details><summary>&#128123; No menu after pressing F2</summary><div class="db">
+    <ol>
+      <li>Press <kbd>F2</kbd> and check the loader message: <code>Initialize Complete</code> → continue to step 2; any other message → <a class="ln" href="https://discord.gg/exoravip">open a ticket</a></li>
+      <li>Turn off all overlays — NVIDIA GeForce Experience, Discord, AMD Adrenalin, Steam, etc.</li>
+      <li>Connect to a VPN and try again</li>
+    </ol>
+  </div></details>
+
+  <h2 id="driver">Driver Errors</h2>
+  <details><summary>&#9888; Driver Error 1 / Driver Error 2</summary><div class="db">
+    <p>These errors are caused by conflicting security features or anti-cheats.</p>
+    <ol>
+      <li>Disable <b>Memory Integrity (HVCI)</b> — Windows Security → Device Security → Core Isolation</li>
+      <li>Disable <b>Microsoft Vulnerable Driver Blocklist</b> (same page)</li>
+      <li>Disable Windows Defender with <b>DControl</b></li>
+      <li>Uninstall <b>Riot Vanguard</b> and <b>FACEIT AC</b></li>
+      <li>Restart your PC</li>
+    </ol>
+  </div></details>
+  <details><summary>&#9888; Can't Handle Driver</summary><div class="db">
+    <ol>
+      <li>Open <b>Windows Security → App &amp; browser control → Exploit protection settings</b></li>
+      <li>Set every option to <b>Use default</b></li>
+      <li>Restart your PC</li>
+    </ol>
+  </div></details>
+  <details><summary>&#9888; Driver Error 1 7</summary><div class="db">
+    <p>Download <a class="ln" href="https://go.microsoft.com/fwlink/?LinkId=2371554">WDK</a></p>
+  </div></details>
+
+  <h2 id="system">System Errors</h2>
+  <details><summary>&#128998; BSOD after pressing F2</summary><div class="db">
+    <ol><li>Run <b>CMD as Administrator</b> and disable KPTI:</li></ol>
+    <pre><span class="t">Disable KPTI</span><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverride /t REG_DWORD /d 3 /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v FeatureSettingsOverrideMask /t REG_DWORD /d 3 /f</code></pre>
+    <ol start="2">
+      <li>Disable <b>Virtualization</b> in BIOS</li>
+      <li>Disable any RAM boost / overclocking profiles in BIOS (XMP tweaks, memory boost)</li>
+      <li>Uninstall any RAM cleaner software</li>
+      <li>If the game settings have a <b>RAM cleaning</b> option — turn it <b>off</b></li>
+      <li>Restart your PC</li>
+    </ol>
+  </div></details>
+  <div class="pager"><a href="#launching"><small>Previous</small>Launching the Loader</a><a href="#games"><small>Next</small>Game-Specific Fixes</a></div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="p-games">
+  <div class="top"><h1>Game-Specific Fixes</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <p class="lead">Some games need one extra setting on top of the main guide. Find your game below and apply it before launching the loader.</p>
+  <div class="tabs" id="gtabs">
+    <button class="on" data-t="g0">Active Matter</button>
+    <button data-t="g1">NBA 2K26 / 2K27</button>
+    <button data-t="g2">Valorant</button>
+  </div>
+  <div class="tabp on" id="g0">
+    <h3 style="margin-top:18px">Set DirectX 12</h3>
+    <ol class="steps"><li>Launch the game <b>without</b> the loader</li><li>Open <b>Settings → Graphics</b></li><li>Set <b>Graphics API / Render Mode</b> to <b>DirectX 12</b></li><li>Restart the game completely, then follow the launch guide</li></ol>
+  </div>
+  <div class="tabp" id="g1">
+    <h3 style="margin-top:18px">Enable Steam Input</h3>
+    <ol class="steps"><li>Open <b>Steam → Library</b></li><li>Right-click the game → <b>Properties → Controller</b></li><li>Set <b>Override for this game</b> to <b>Enable Steam Input</b></li><li>Restart the game, then follow the launch guide</li></ol>
+  </div>
+  <div class="tabp" id="g2">
+    <h3 style="margin-top:18px">Enable Core Isolation</h3>
+    <ol class="steps"><li>Open <b>Windows Security → Device Security → Core Isolation details</b></li><li>Turn <b>Memory Integrity</b> <b>ON</b></li><li>Restart your PC</li></ol>
+    <div class="hint warn"><span class="i">&#9888;</span><div><p>For Valorant, Core Isolation must stay <b>enabled</b> — skip the "Disable Memory Integrity (HVCI)" step from Driver Errors.</p></div></div>
+  </div>
+  <div class="pager"><a href="#troubleshooting"><small>Previous</small>Troubleshooting</a><a href="#help"><small>Next</small>Need Help?</a></div>
+</section>
+
+<!-- HELP -->
+<section class="page" id="p-help">
+  <div class="top"><h1>Still Need Help?</h1><button class="copy" type="button">&#10697; Copy</button></div>
+  <div class="hint info"><span class="i">&#9432;</span><div><p>If none of the steps above solved your issue, open a ticket — our support team will help you personally. Include your <b>game</b>, <b>error message</b> and a <b>screenshot of the loader</b> to get a faster reply.</p></div></div>
+  <a class="btn" href="https://discord.gg/exoravip">&#127911; Open a Ticket</a>
+  <div class="pager"><a href="#games"><small>Previous</small>Game-Specific Fixes</a><span></span></div>
+</section>
+
+</main>
+<aside class="toc" id="toc"><b>On this page</b><div id="tocl"></div></aside>
+</div>
+
+<script>
+(function(){
+  var pages=["welcome","preparing","launching","troubleshooting","games","help"];
+  var titles={welcome:"Guide",preparing:"Preparing Your PC",launching:"Launching the Loader",troubleshooting:"Troubleshooting",games:"Game-Specific Fixes",help:"Need Help?"};
+  var nav=document.getElementById("nav"),q=document.getElementById("q");
+  function route(){
+    var h=(location.hash||"#welcome").slice(1);
+    if(pages.indexOf(h)<0)h="welcome";
+    pages.forEach(function(p){document.getElementById("p-"+p).classList.toggle("show",p===h)});
+    nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.dataset.p===h)});
+    nav.classList.remove("open");
+    var t=document.getElementById("tocl");t.innerHTML="";
+    document.querySelectorAll("#p-"+h+" h2").forEach(function(e){
+      if(!e.id)return;var a=document.createElement("a");a.textContent=e.textContent;a.href="#"+h;
+      a.onclick=function(ev){ev.preventDefault();e.scrollIntoView({behavior:"smooth"})};t.appendChild(a)});
+    document.getElementById("toc").style.visibility=t.children.length?"visible":"hidden";
+    document.title=titles[h]+" | exora.vip Docs";
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);route();
+  document.getElementById("menu").onclick=function(){nav.classList.toggle("open")};
+  q.addEventListener("input",function(e){
+    var v=e.target.value.toLowerCase();
+    nav.querySelectorAll("a").forEach(function(a){a.hidden=!!v&&a.textContent.toLowerCase().indexOf(v)<0});
+  });
+  document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();q.focus()}});
+  var gt=document.getElementById("gtabs");
+  if(gt)gt.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    gt.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["g0","g1","g2"].forEach(function(id){document.getElementById(id).classList.toggle("on",id===b.dataset.t)})});
+  document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){
+    var txt=b.closest(".page").innerText;
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent="Copied"},function(){})}catch(e){}
+    setTimeout(function(){b.innerHTML="&#10697; Copy"},1500)}});
+})();
+</script>
+</body>
+</html>
